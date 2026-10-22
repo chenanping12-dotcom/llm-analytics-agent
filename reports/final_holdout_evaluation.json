@@ -1,0 +1,528 @@
+{
+  "generated_at": "2026-10-14T10:51:33.057682+00:00",
+  "model": "qwen2.5-1.5b-instruct",
+  "python": "3.13.3",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "packages": {
+    "langgraph": "1.2.15",
+    "langgraph-checkpoint-sqlite": "3.1.2"
+  },
+  "seed": 20261014,
+  "dataset_sha256": "7d0c0a68786b7a0501264fc8c9b9c2d2a3e2eae1016951450c49c5da3bdde630",
+  "database_sha256": "2094b28acb276c8a5c95e3ed38eba9b1f9e22044e6ffabc43cbc89b5bc5f82d6",
+  "evaluation_type": "real_llm_execution_result_match",
+  "synthetic_orders": 360,
+  "system_prompt": "你是订单分析 Agent。每次只输出一个 JSON 对象，不输出 Markdown。\n先调用 metric_query 获得真实结果，再根据结果输出 {\"final\":\"中文说明\"}。\nmetric_query 的 arguments 可用字段如下，只填写用户需要的字段，不要写其他字段：\nmetric（必填）：order_count=订单数，revenue_yuan=已完成订单营收（元），average_yuan=已完成订单平均客单价（元），cancelled_ratio=已取消订单占全部订单比例（0到1）。\ngroup_by（可选）：shop=按商家，category=按商品类别，status=按订单状态。\nshop（可选）：一食堂 / 二食堂 / 咖啡屋，仅当用户明确指定商家。\ncategory（可选）：正餐 / 饮品 / 甜品，仅当用户明确指定类别。\nstart_date,end_date（可选）：YYYY-MM-DD，月初到下一月月初，end_date不包含。用户没提时间就不填日期。\ndecimals（可选）：0至6的小数位数，只在要求四舍五入时填。\nsort（可选）：key_asc按分组名升序（默认）；value_desc按统计值降序。\n示例：\n订单数 -> {\"tool\":\"metric_query\",\"arguments\":{\"metric\":\"order_count\"}}\n各状态订单数 -> {\"tool\":\"metric_query\",\"arguments\":{\"metric\":\"order_count\",\"group_by\":\"status\"}}\n商家营收排名 -> {\"tool\":\"metric_query\",\"arguments\":{\"metric\":\"revenue_yuan\",\"group_by\":\"shop\",\"sort\":\"value_desc\"}}\n2026年8月营收 -> {\"tool\":\"metric_query\",\"arguments\":{\"metric\":\"revenue_yuan\",\"start_date\":\"2026-08-01\",\"end_date\":\"2026-09-01\"}}\n工具失败时根据 error 修正参数重试。工具成功返回 rows 后停止查询，输出 final，不要重复调用。\n金额换算、completed状态过滤由工具自动处理，不需要填写status或SQL。不得编造数值。\n高级扩展工具 sql_query 的 arguments 为 {\"sql\":\"只读SELECT\"}；list_tables为{}；describe_table为{\"table\":\"orders\"}。",
+  "source_sha256": {
+    "cli.py": "4da8d8bb318e2b0dcd138896d10742bdc427902e142382c59a4b9c920bea4dd9",
+    "database.py": "63120edc637bb75576e17aa9915c0e5106ace977c28f37642dded83474d09665",
+    "evaluation.py": "23b0e576a65d11312ae85bfb64744cf7a1cf8978cfd222c437aa881c0a1bc1d1",
+    "model.py": "9e1ad8d707d9a1bf26ccc45abe94e5fd34cfb7363e0ee626d90b6d744d62e6c4",
+    "server.py": "aea6886d124c488c7d2371af323c1f79ebfab6d07ff1d77192e0484f748ee690",
+    "tools.py": "ec86e57993e8441e1dec7b77c6f83b0a04a327c92c40bdbead17b0b24a478c2d",
+    "workflow.py": "41be38f4eb53ba10885727f1153cadf0b07ea8f968b71b04073fc95e8d16d938",
+    "__init__.py": "fd5546bda5659d841c63ff474ae4fd0c2c0bc07e4c5077716fbe0da6244d475f",
+    "__main__.py": "cf7390a2508a0fcad4777a4a629fc5212ab655cb45845975995f835676a834e3"
+  },
+  "model_revision": "Qwen/Qwen2.5-1.5B-Instruct-GGUF@91cad51170dc346986eccefdc2dd33a9da36ead9, Q4_K_M, llama.cpp b11429",
+  "questions": 4,
+  "passed": 4,
+  "execution_result_match_rate": 1.0,
+  "median_latency_seconds": 2.37,
+  "dataset": "data\\final_holdout_questions.json",
+  "note": "Authored small synthetic corpus. Checks SQL result values/order, not unrestricted natural-language accuracy or production performance. Development and holdout results must be reported separately.",
+  "cases": [
+    {
+      "id": "f1",
+      "question": "2026年9月饮品类别已完成订单营收是多少元？",
+      "reference_sql": "SELECT SUM(total_cents)/100.0 AS revenue FROM orders WHERE status='completed' AND category='饮品' AND order_date>='2026-09-01' AND order_date<'2026-10-01'",
+      "passed": true,
+      "expected_values": [
+        [
+          907.0
+        ]
+      ],
+      "actual_rows": [
+        {
+          "value": 907.0
+        }
+      ],
+      "elapsed_seconds": 2.877,
+      "run": {
+        "question": "2026年9月饮品类别已完成订单营收是多少元？",
+        "answer": "已完成查询，数据库实际结果如下：\nvalue: 907.0\n单位：元",
+        "trace": [
+          {
+            "step": 1,
+            "tool": "metric_query",
+            "arguments": {
+              "metric": "revenue_yuan",
+              "group_by": "category",
+              "start_date": "2026-09-01",
+              "end_date": "2026-09-30",
+              "decimals": 2
+            },
+            "ok": true,
+            "columns": [
+              "value"
+            ],
+            "rows": [
+              {
+                "value": 907.0
+              }
+            ],
+            "truncated": false,
+            "sql": "SELECT ROUND(COALESCE(SUM(total_cents),0)/100.0,2) AS value FROM orders WHERE status=? AND category=? AND order_date>=? AND order_date<?",
+            "parameters": [
+              "completed",
+              "饮品",
+              "2026-09-01",
+              "2026-10-01"
+            ],
+            "cache_hit": false,
+            "metric": "revenue_yuan",
+            "unit": "yuan",
+            "normalized_arguments": {
+              "metric": "revenue_yuan",
+              "group_by": null,
+              "shop": null,
+              "category": "饮品",
+              "start_date": "2026-09-01",
+              "end_date": "2026-10-01",
+              "decimals": 2,
+              "sort": "key_asc"
+            },
+            "corrections": [
+              {
+                "field": "group_by",
+                "model_value": "category",
+                "executed_value": null,
+                "reason": "用户问题中的明确业务限定"
+              },
+              {
+                "field": "category",
+                "model_value": null,
+                "executed_value": "饮品",
+                "reason": "用户问题中的明确业务限定"
+              },
+              {
+                "field": "end_date",
+                "model_value": "2026-09-30",
+                "executed_value": "2026-10-01",
+                "reason": "用户问题中的明确业务限定"
+              }
+            ],
+            "latency_ms": 1.509
+          }
+        ],
+        "model_trace": [
+          {
+            "call": 1,
+            "action": {
+              "tool": "metric_query",
+              "arguments": {
+                "metric": "revenue_yuan",
+                "group_by": "category",
+                "start_date": "2026-09-01",
+                "end_date": "2026-09-30",
+                "decimals": 2
+              }
+            },
+            "usage": {
+              "completion_tokens": 78,
+              "prompt_tokens": 505,
+              "total_tokens": 583,
+              "prompt_tokens_details": {
+                "cached_tokens": 489
+              }
+            },
+            "latency_ms": 2549.47
+          },
+          {
+            "call": 2,
+            "action": {
+              "final": "简短中文说明"
+            },
+            "usage": {
+              "completion_tokens": 9,
+              "prompt_tokens": 432,
+              "total_tokens": 441,
+              "prompt_tokens_details": {
+                "cached_tokens": 423
+              }
+            },
+            "latency_ms": 316.63
+          }
+        ],
+        "model_calls": 2,
+        "status": "completed",
+        "answer_validation": "structured_result_fallback",
+        "thread_id": "eval-f1-28b5ed2b-4194-451d-aaba-9075a4132352",
+        "model": "qwen2.5-1.5b-instruct",
+        "db_executions": 1
+      }
+    },
+    {
+      "id": "f2",
+      "question": "一食堂已完成订单平均客单价，单位元，保留1位小数。",
+      "reference_sql": "SELECT ROUND(AVG(total_cents)/100.0,1) AS average FROM orders WHERE shop='一食堂' AND status='completed'",
+      "passed": true,
+      "expected_values": [
+        [
+          28.4
+        ]
+      ],
+      "actual_rows": [
+        {
+          "value": 28.4
+        }
+      ],
+      "elapsed_seconds": 1.839,
+      "run": {
+        "question": "一食堂已完成订单平均客单价，单位元，保留1位小数。",
+        "answer": "28.4",
+        "trace": [
+          {
+            "step": 1,
+            "tool": "metric_query",
+            "arguments": {
+              "metric": "average_yuan",
+              "group_by": "shop",
+              "shop": "一食堂"
+            },
+            "ok": true,
+            "columns": [
+              "value"
+            ],
+            "rows": [
+              {
+                "value": 28.4
+              }
+            ],
+            "truncated": false,
+            "sql": "SELECT ROUND(AVG(total_cents)/100.0,1) AS value FROM orders WHERE status=? AND shop=?",
+            "parameters": [
+              "completed",
+              "一食堂"
+            ],
+            "cache_hit": false,
+            "metric": "average_yuan",
+            "unit": "yuan",
+            "normalized_arguments": {
+              "metric": "average_yuan",
+              "group_by": null,
+              "shop": "一食堂",
+              "category": null,
+              "start_date": null,
+              "end_date": null,
+              "decimals": 1,
+              "sort": "key_asc"
+            },
+            "corrections": [
+              {
+                "field": "group_by",
+                "model_value": "shop",
+                "executed_value": null,
+                "reason": "用户问题中的明确业务限定"
+              },
+              {
+                "field": "decimals",
+                "model_value": null,
+                "executed_value": 1,
+                "reason": "用户问题中的明确业务限定"
+              }
+            ],
+            "latency_ms": 1.215
+          }
+        ],
+        "model_trace": [
+          {
+            "call": 1,
+            "action": {
+              "tool": "metric_query",
+              "arguments": {
+                "metric": "average_yuan",
+                "group_by": "shop",
+                "shop": "一食堂"
+              }
+            },
+            "usage": {
+              "completion_tokens": 43,
+              "prompt_tokens": 507,
+              "total_tokens": 550,
+              "prompt_tokens_details": {
+                "cached_tokens": 484
+              }
+            },
+            "latency_ms": 1478.16
+          },
+          {
+            "call": 2,
+            "action": {
+              "final": "28.4"
+            },
+            "usage": {
+              "completion_tokens": 9,
+              "prompt_tokens": 323,
+              "total_tokens": 332,
+              "prompt_tokens_details": {
+                "cached_tokens": 312
+              }
+            },
+            "latency_ms": 355.51
+          }
+        ],
+        "model_calls": 2,
+        "status": "completed",
+        "answer_validation": "numeric_values_checked",
+        "thread_id": "eval-f2-01850f3b-2204-483e-af62-a5803ffe5dc2",
+        "model": "qwen2.5-1.5b-instruct",
+        "db_executions": 2
+      }
+    },
+    {
+      "id": "f3",
+      "question": "2026年7月的已取消订单占当月全部订单的比例，保留3位小数。",
+      "reference_sql": "SELECT ROUND(SUM(CASE WHEN status='cancelled' THEN 1.0 ELSE 0 END)/COUNT(*),3) AS rate FROM orders WHERE order_date>='2026-07-01' AND order_date<'2026-08-01'",
+      "passed": true,
+      "expected_values": [
+        [
+          0.089
+        ]
+      ],
+      "actual_rows": [
+        {
+          "value": 0.089
+        }
+      ],
+      "elapsed_seconds": 2.691,
+      "run": {
+        "question": "2026年7月的已取消订单占当月全部订单的比例，保留3位小数。",
+        "answer": "0.089",
+        "trace": [
+          {
+            "step": 1,
+            "tool": "metric_query",
+            "arguments": {
+              "metric": "cancelled_ratio",
+              "start_date": "2026-07-01",
+              "end_date": "2026-08-01",
+              "decimals": 3
+            },
+            "ok": true,
+            "columns": [
+              "value"
+            ],
+            "rows": [
+              {
+                "value": 0.089
+              }
+            ],
+            "truncated": false,
+            "sql": "SELECT ROUND(SUM(CASE WHEN status='cancelled' THEN 1.0 ELSE 0 END)/NULLIF(COUNT(*),0),3) AS value FROM orders WHERE order_date>=? AND order_date<?",
+            "parameters": [
+              "2026-07-01",
+              "2026-08-01"
+            ],
+            "cache_hit": false,
+            "metric": "cancelled_ratio",
+            "unit": "ratio",
+            "normalized_arguments": {
+              "metric": "cancelled_ratio",
+              "group_by": null,
+              "shop": null,
+              "category": null,
+              "start_date": "2026-07-01",
+              "end_date": "2026-08-01",
+              "decimals": 3,
+              "sort": "key_asc"
+            },
+            "corrections": [],
+            "latency_ms": 0.952
+          }
+        ],
+        "model_trace": [
+          {
+            "call": 1,
+            "action": {
+              "tool": "metric_query",
+              "arguments": {
+                "metric": "cancelled_ratio",
+                "start_date": "2026-07-01",
+                "end_date": "2026-08-01",
+                "decimals": 3
+              }
+            },
+            "usage": {
+              "completion_tokens": 68,
+              "prompt_tokens": 513,
+              "total_tokens": 581,
+              "prompt_tokens_details": {
+                "cached_tokens": 484
+              }
+            },
+            "latency_ms": 2321.81
+          },
+          {
+            "call": 2,
+            "action": {
+              "final": "0.089"
+            },
+            "usage": {
+              "completion_tokens": 10,
+              "prompt_tokens": 317,
+              "total_tokens": 327,
+              "prompt_tokens_details": {
+                "cached_tokens": 309
+              }
+            },
+            "latency_ms": 363.59
+          }
+        ],
+        "model_calls": 2,
+        "status": "completed",
+        "answer_validation": "numeric_values_checked",
+        "thread_id": "eval-f3-07c3da97-93e9-4a60-a02f-2cbd9d19fd15",
+        "model": "qwen2.5-1.5b-instruct",
+        "db_executions": 3
+      }
+    },
+    {
+      "id": "f4",
+      "question": "按商品类别统计全部订单数量，按数量从多到少排序。",
+      "reference_sql": "SELECT category,COUNT(*) AS n FROM orders GROUP BY category ORDER BY n DESC",
+      "passed": true,
+      "expected_values": [
+        [
+          "饮品",
+          132
+        ],
+        [
+          "正餐",
+          115
+        ],
+        [
+          "甜品",
+          113
+        ]
+      ],
+      "actual_rows": [
+        {
+          "category": "饮品",
+          "value": 132
+        },
+        {
+          "category": "正餐",
+          "value": 115
+        },
+        {
+          "category": "甜品",
+          "value": 113
+        }
+      ],
+      "elapsed_seconds": 2.049,
+      "run": {
+        "question": "按商品类别统计全部订单数量，按数量从多到少排序。",
+        "answer": "正餐有115个订单，饮品有132个订单，甜品有113个订单，按数量从多到少排序。",
+        "trace": [
+          {
+            "step": 1,
+            "tool": "metric_query",
+            "arguments": {
+              "metric": "order_count",
+              "group_by": "category",
+              "sort": "key_asc"
+            },
+            "ok": true,
+            "columns": [
+              "category",
+              "value"
+            ],
+            "rows": [
+              {
+                "category": "饮品",
+                "value": 132
+              },
+              {
+                "category": "正餐",
+                "value": 115
+              },
+              {
+                "category": "甜品",
+                "value": 113
+              }
+            ],
+            "truncated": false,
+            "sql": "SELECT category,COUNT(*) AS value FROM orders GROUP BY category ORDER BY value DESC",
+            "parameters": [],
+            "cache_hit": false,
+            "metric": "order_count",
+            "unit": "orders",
+            "normalized_arguments": {
+              "metric": "order_count",
+              "group_by": "category",
+              "shop": null,
+              "category": null,
+              "start_date": null,
+              "end_date": null,
+              "decimals": null,
+              "sort": "value_desc"
+            },
+            "corrections": [
+              {
+                "field": "sort",
+                "model_value": "key_asc",
+                "executed_value": "value_desc",
+                "reason": "用户问题中的明确业务限定"
+              }
+            ],
+            "latency_ms": 1.017
+          }
+        ],
+        "model_trace": [
+          {
+            "call": 1,
+            "action": {
+              "tool": "metric_query",
+              "arguments": {
+                "metric": "order_count",
+                "group_by": "category",
+                "sort": "key_asc"
+              }
+            },
+            "usage": {
+              "completion_tokens": 24,
+              "prompt_tokens": 505,
+              "total_tokens": 529,
+              "prompt_tokens_details": {
+                "cached_tokens": 484
+              }
+            },
+            "latency_ms": 836.42
+          },
+          {
+            "call": 2,
+            "action": {
+              "final": "正餐有115个订单，饮品有132个订单，甜品有113个订单，按数量从多到少排序。"
+            },
+            "usage": {
+              "completion_tokens": 39,
+              "prompt_tokens": 309,
+              "total_tokens": 348,
+              "prompt_tokens_details": {
+                "cached_tokens": 301
+              }
+            },
+            "latency_ms": 1206.96
+          }
+        ],
+        "model_calls": 2,
+        "status": "completed",
+        "answer_validation": "numeric_values_checked",
+        "thread_id": "eval-f4-1f8da8dd-c413-489e-b0a9-02e17d7f8657",
+        "model": "qwen2.5-1.5b-instruct",
+        "db_executions": 4
+      }
+    }
+  ]
+}

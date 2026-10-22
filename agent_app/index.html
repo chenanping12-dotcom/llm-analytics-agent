@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>订单数据分析 Agent</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f8fa;color:#1e293b;font:15px/1.6 "Microsoft YaHei",sans-serif}main{max-width:1000px;margin:48px auto;padding:0 24px}header{margin-bottom:28px}h1{font-size:30px;margin:0 0 7px}h2{font-size:18px;margin:0 0 12px}.muted{color:#64748b}.card{background:white;border:1px solid #e2e8f0;border-radius:12px;padding:24px;margin-bottom:20px}textarea{width:100%;resize:vertical;min-height:110px;border:1px solid #cbd5e1;border-radius:8px;padding:14px;font:inherit}button{border:0;background:#145b67;color:white;border-radius:7px;padding:11px 20px;font:inherit;cursor:pointer}button:disabled{opacity:.5;cursor:wait}.sample{background:#edf4f5;color:#185d68;padding:6px 12px;font-size:13px;margin:5px 6px 6px 0}.bar{display:flex;justify-content:space-between;align-items:center;margin-top:14px}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f1f5f9;padding:16px;border-radius:7px;font:13px/1.7 Consolas,monospace}table{border-collapse:collapse;width:100%;margin:16px 0}th,td{padding:10px 14px;border:1px solid #e2e8f0;text-align:left}th{background:#f1f5f9}.answer{white-space:pre-wrap}details{margin-top:16px}#result[hidden]{display:none}.status{font-size:13px;color:#64748b}
+</style>
+<main><header><span class="muted">LangGraph · 本地模型 · 可追踪工具执行</span><h1>订单数据分析 Agent</h1><div class="muted">用自然语言查看订单统计，保留实际查询结果与执行记录。演示数据为 360 笔模拟订单。</div></header>
+<section class="card"><h2>提出分析问题</h2><textarea id="question" aria-label="分析问题">分别统计每家商家的已完成订单营收，按营收从高到低排序，金额用元。</textarea>
+<div><button class="sample">共有多少笔订单？</button><button class="sample">2026年8月已完成订单的营收是多少元？</button><button class="sample">咖啡屋已完成订单的平均客单价是多少元？保留2位小数。</button></div>
+<div class="bar"><span id="status" class="status">结果由真实本地模型与数据库工具共同生成。</span><button id="ask">运行分析</button></div></section>
+<section class="card" id="result" hidden><h2>分析结果</h2><div id="answer" class="answer"></div><div id="metrics" class="muted"></div><div id="table"></div><details open><summary>SQL 与参数</summary><pre id="sql"></pre></details><details><summary>工具与模型调用记录</summary><pre id="trace"></pre></details></section></main>
+<script>
+const $=id=>document.getElementById(id);
+document.querySelectorAll('.sample').forEach(b=>b.onclick=()=>{$('question').value=b.textContent});
+$('ask').onclick=async()=>{const button=$('ask');button.disabled=true;$('status').textContent='模型正在规划并执行查询…';try{const response=await fetch('/api/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:$('question').value})});const data=await response.json();if(!response.ok)throw Error(data.error);$('result').hidden=false;$('answer').textContent=data.answer;$('metrics').textContent=`状态 ${data.status} · ${data.elapsed_seconds}s · 模型调用 ${data.model_calls} 次 · 数据库执行 ${data.db_executions} 次`;
+const query=[...data.trace].reverse().find(e=>e.ok&&e.rows);$('table').replaceChildren();if(query){const table=document.createElement('table'),head=document.createElement('tr');query.columns.forEach(c=>{const cell=document.createElement('th');cell.textContent=c;head.append(cell)});table.append(head);query.rows.forEach(row=>{const tr=document.createElement('tr');query.columns.forEach(c=>{const td=document.createElement('td');td.textContent=row[c]??'NULL';tr.append(td)});table.append(tr)});$('table').append(table);$('sql').textContent=query.sql+'\n参数：'+JSON.stringify(query.parameters??[]);}$('trace').textContent=JSON.stringify({thread_id:data.thread_id,trace:data.trace,model_trace:data.model_trace},null,2);$('status').textContent='执行完成。表格展示数据库实际返回值。';}catch(error){$('status').textContent='执行失败：'+error.message}finally{button.disabled=false}};
+</script>
+</html>

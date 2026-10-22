@@ -1,0 +1,66 @@
+{
+  "question": "共有多少笔订单？",
+  "answer": "共有360笔订单。",
+  "trace": [
+    {
+      "step": 1,
+      "tool": "sql_query",
+      "arguments": {
+        "sql": "SELECT COUNT(*) AS n FROM orders"
+      },
+      "ok": true,
+      "columns": [
+        "n"
+      ],
+      "rows": [
+        {
+          "n": 360
+        }
+      ],
+      "truncated": false,
+      "sql": "SELECT COUNT(*) AS n FROM orders",
+      "cache_hit": false,
+      "latency_ms": 1.929
+    }
+  ],
+  "model_trace": [
+    {
+      "call": 1,
+      "action": {
+        "tool": "sql_query",
+        "arguments": {
+          "sql": "SELECT COUNT(*) AS n FROM orders"
+        }
+      },
+      "usage": {
+        "completion_tokens": 19,
+        "prompt_tokens": 325,
+        "total_tokens": 344,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "latency_ms": 2047.33
+    },
+    {
+      "call": 2,
+      "action": {
+        "final": "共有360笔订单。"
+      },
+      "usage": {
+        "completion_tokens": 13,
+        "prompt_tokens": 426,
+        "total_tokens": 439,
+        "prompt_tokens_details": {
+          "cached_tokens": 327
+        }
+      },
+      "latency_ms": 896.61
+    }
+  ],
+  "model_calls": 2,
+  "status": "completed",
+  "thread_id": "b40a704f-cc57-4ee4-9e88-233a899a1ba9",
+  "model": "qwen2.5-1.5b-instruct",
+  "db_executions": 1
+}

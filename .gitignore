@@ -1,0 +1,7 @@
+.venv/
+runtime/
+__pycache__/
+*.pyc
+storage/
+reports/*.log
+reports/server.pid

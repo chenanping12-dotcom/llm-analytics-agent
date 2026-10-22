@@ -1,0 +1,250 @@
+{
+  "test_count": 13,
+  "tests_passed": true,
+  "health": {
+    "status": "ok",
+    "model": "qwen2.5-1.5b-instruct",
+    "synthetic_data": true
+  },
+  "http_requests": [
+    {
+      "question": "2026年9月饮品类别已完成订单营收是多少元？",
+      "answer": "已完成查询，数据库实际结果如下：\nvalue: 907.0\n单位：元",
+      "trace": [
+        {
+          "step": 1,
+          "tool": "metric_query",
+          "arguments": {
+            "metric": "revenue_yuan",
+            "group_by": "category",
+            "start_date": "2026-09-01",
+            "end_date": "2026-09-30",
+            "decimals": 2
+          },
+          "ok": true,
+          "columns": [
+            "value"
+          ],
+          "rows": [
+            {
+              "value": 907.0
+            }
+          ],
+          "truncated": false,
+          "sql": "SELECT ROUND(COALESCE(SUM(total_cents),0)/100.0,2) AS value FROM orders WHERE status=? AND category=? AND order_date>=? AND order_date<?",
+          "parameters": [
+            "completed",
+            "饮品",
+            "2026-09-01",
+            "2026-10-01"
+          ],
+          "cache_hit": false,
+          "metric": "revenue_yuan",
+          "unit": "yuan",
+          "normalized_arguments": {
+            "metric": "revenue_yuan",
+            "group_by": null,
+            "shop": null,
+            "category": "饮品",
+            "start_date": "2026-09-01",
+            "end_date": "2026-10-01",
+            "decimals": 2,
+            "sort": "key_asc"
+          },
+          "corrections": [
+            {
+              "field": "group_by",
+              "model_value": "category",
+              "executed_value": null,
+              "reason": "用户问题中的明确业务限定"
+            },
+            {
+              "field": "category",
+              "model_value": null,
+              "executed_value": "饮品",
+              "reason": "用户问题中的明确业务限定"
+            },
+            {
+              "field": "end_date",
+              "model_value": "2026-09-30",
+              "executed_value": "2026-10-01",
+              "reason": "用户问题中的明确业务限定"
+            }
+          ],
+          "latency_ms": 1.645
+        }
+      ],
+      "model_trace": [
+        {
+          "call": 1,
+          "action": {
+            "tool": "metric_query",
+            "arguments": {
+              "metric": "revenue_yuan",
+              "group_by": "category",
+              "start_date": "2026-09-01",
+              "end_date": "2026-09-30",
+              "decimals": 2
+            }
+          },
+          "usage": {
+            "completion_tokens": 78,
+            "prompt_tokens": 505,
+            "total_tokens": 583,
+            "prompt_tokens_details": {
+              "cached_tokens": 504
+            }
+          },
+          "latency_ms": 2499.64
+        },
+        {
+          "call": 2,
+          "action": {
+            "final": "简短中文说明"
+          },
+          "usage": {
+            "completion_tokens": 9,
+            "prompt_tokens": 432,
+            "total_tokens": 441,
+            "prompt_tokens_details": {
+              "cached_tokens": 423
+            }
+          },
+          "latency_ms": 334.23
+        }
+      ],
+      "model_calls": 2,
+      "status": "completed",
+      "answer_validation": "structured_result_fallback",
+      "thread_id": "f23905da-ed1d-4e2f-b395-5a07c3e6cb7b",
+      "model": "qwen2.5-1.5b-instruct",
+      "db_executions": 1,
+      "elapsed_seconds": 2.848
+    },
+    {
+      "question": "2026年9月饮品类别已完成订单营收是多少元？",
+      "answer": "已完成查询，数据库实际结果如下：\nvalue: 907.0\n单位：元",
+      "trace": [
+        {
+          "step": 1,
+          "tool": "metric_query",
+          "arguments": {
+            "metric": "revenue_yuan",
+            "group_by": "category",
+            "start_date": "2026-09-01",
+            "end_date": "2026-09-30",
+            "decimals": 2
+          },
+          "ok": true,
+          "columns": [
+            "value"
+          ],
+          "rows": [
+            {
+              "value": 907.0
+            }
+          ],
+          "truncated": false,
+          "sql": "SELECT ROUND(COALESCE(SUM(total_cents),0)/100.0,2) AS value FROM orders WHERE status=? AND category=? AND order_date>=? AND order_date<?",
+          "parameters": [
+            "completed",
+            "饮品",
+            "2026-09-01",
+            "2026-10-01"
+          ],
+          "cache_hit": true,
+          "metric": "revenue_yuan",
+          "unit": "yuan",
+          "normalized_arguments": {
+            "metric": "revenue_yuan",
+            "group_by": null,
+            "shop": null,
+            "category": "饮品",
+            "start_date": "2026-09-01",
+            "end_date": "2026-10-01",
+            "decimals": 2,
+            "sort": "key_asc"
+          },
+          "corrections": [
+            {
+              "field": "group_by",
+              "model_value": "category",
+              "executed_value": null,
+              "reason": "用户问题中的明确业务限定"
+            },
+            {
+              "field": "category",
+              "model_value": null,
+              "executed_value": "饮品",
+              "reason": "用户问题中的明确业务限定"
+            },
+            {
+              "field": "end_date",
+              "model_value": "2026-09-30",
+              "executed_value": "2026-10-01",
+              "reason": "用户问题中的明确业务限定"
+            }
+          ],
+          "latency_ms": 0.333
+        }
+      ],
+      "model_trace": [
+        {
+          "call": 1,
+          "action": {
+            "tool": "metric_query",
+            "arguments": {
+              "metric": "revenue_yuan",
+              "group_by": "category",
+              "start_date": "2026-09-01",
+              "end_date": "2026-09-30",
+              "decimals": 2
+            }
+          },
+          "usage": {
+            "completion_tokens": 78,
+            "prompt_tokens": 505,
+            "total_tokens": 583,
+            "prompt_tokens_details": {
+              "cached_tokens": 484
+            }
+          },
+          "latency_ms": 2504.77
+        },
+        {
+          "call": 2,
+          "action": {
+            "final": "简短中文说明"
+          },
+          "usage": {
+            "completion_tokens": 9,
+            "prompt_tokens": 432,
+            "total_tokens": 441,
+            "prompt_tokens_details": {
+              "cached_tokens": 202
+            }
+          },
+          "latency_ms": 1294.65
+        }
+      ],
+      "model_calls": 2,
+      "status": "completed",
+      "answer_validation": "structured_result_fallback",
+      "thread_id": "d54f2df4-fbc1-480a-9e17-23131384fed6",
+      "model": "qwen2.5-1.5b-instruct",
+      "db_executions": 0,
+      "elapsed_seconds": 3.81
+    }
+  ],
+  "source_sha256": {
+    "cli.py": "4da8d8bb318e2b0dcd138896d10742bdc427902e142382c59a4b9c920bea4dd9",
+    "database.py": "63120edc637bb75576e17aa9915c0e5106ace977c28f37642dded83474d09665",
+    "evaluation.py": "23b0e576a65d11312ae85bfb64744cf7a1cf8978cfd222c437aa881c0a1bc1d1",
+    "model.py": "9e1ad8d707d9a1bf26ccc45abe94e5fd34cfb7363e0ee626d90b6d744d62e6c4",
+    "server.py": "aea6886d124c488c7d2371af323c1f79ebfab6d07ff1d77192e0484f748ee690",
+    "tools.py": "ec86e57993e8441e1dec7b77c6f83b0a04a327c92c40bdbead17b0b24a478c2d",
+    "workflow.py": "41be38f4eb53ba10885727f1153cadf0b07ea8f968b71b04073fc95e8d16d938",
+    "__init__.py": "fd5546bda5659d841c63ff474ae4fd0c2c0bc07e4c5077716fbe0da6244d475f",
+    "__main__.py": "cf7390a2508a0fcad4777a4a629fc5212ab655cb45845975995f835676a834e3"
+  }
+}

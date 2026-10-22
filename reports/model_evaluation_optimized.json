@@ -1,0 +1,770 @@
+{
+  "generated_at": "2026-10-14T10:27:05.358990+00:00",
+  "model": "qwen2.5-1.5b-instruct",
+  "python": "3.13.3",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "packages": {
+    "langgraph": "1.2.15",
+    "langgraph-checkpoint-sqlite": "3.1.2"
+  },
+  "seed": 20261014,
+  "dataset_sha256": "80669bb2fe401c1c6efd6c6ff6e0538c3433ad220db53cfdc67d54a6d1baf036",
+  "database_sha256": "2094b28acb276c8a5c95e3ed38eba9b1f9e22044e6ffabc43cbc89b5bc5f82d6",
+  "evaluation_type": "real_llm_execution_result_match",
+  "synthetic_orders": 360,
+  "questions": 8,
+  "passed": 7,
+  "execution_result_match_rate": 0.875,
+  "median_latency_seconds": 3.8355,
+  "note": "8 authored development cases; synthetic data. Checks SQL result values/order, not unrestricted natural-language accuracy or production performance.",
+  "cases": [
+    {
+      "id": "q1",
+      "question": "共有多少笔订单？",
+      "reference_sql": "SELECT COUNT(*) AS n FROM orders",
+      "passed": true,
+      "expected_values": [
+        [
+          360
+        ]
+      ],
+      "actual_rows": [
+        {
+          "n": 360
+        }
+      ],
+      "elapsed_seconds": 4.558,
+      "run": {
+        "question": "共有多少笔订单？",
+        "answer": "共有360笔订单。",
+        "trace": [
+          {
+            "step": 1,
+            "tool": "sql_query",
+            "arguments": {
+              "sql": "SELECT COUNT(*) AS n FROM orders"
+            },
+            "ok": true,
+            "columns": [
+              "n"
+            ],
+            "rows": [
+              {
+                "n": 360
+              }
+            ],
+            "truncated": false,
+            "sql": "SELECT COUNT(*) AS n FROM orders",
+            "cache_hit": false,
+            "latency_ms": 1.032
+          }
+        ],
+        "model_trace": [
+          {
+            "call": 1,
+            "action": {
+              "tool": "sql_query",
+              "arguments": {
+                "sql": "SELECT COUNT(*) AS n FROM orders"
+              }
+            },
+            "usage": {
+              "completion_tokens": 19,
+              "prompt_tokens": 696,
+              "total_tokens": 715,
+              "prompt_tokens_details": {
+                "cached_tokens": 38
+              }
+            },
+            "latency_ms": 3592.89
+          },
+          {
+            "call": 2,
+            "action": {
+              "final": "共有360笔订单。"
+            },
+            "usage": {
+              "completion_tokens": 13,
+              "prompt_tokens": 797,
+              "total_tokens": 810,
+              "prompt_tokens_details": {
+                "cached_tokens": 698
+              }
+            },
+            "latency_ms": 954.16
+          }
+        ],
+        "model_calls": 2,
+        "status": "completed",
+        "thread_id": "eval-q1-2ab79708-81b4-4c66-b591-f378b27fb077",
+        "model": "qwen2.5-1.5b-instruct",
+        "db_executions": 1
+      }
+    },
+    {
+      "id": "q2",
+      "question": "所有已完成订单的总营收是多少元？",
+      "reference_sql": "SELECT SUM(total_cents)/100.0 AS revenue FROM orders WHERE status='completed'",
+      "passed": false,
+      "expected_values": [
+        [
+          8070.0
+        ]
+      ],
+      "actual_rows": [
+        {
+          "revenue_yuan": 7955.0
+        }
+      ],
+      "elapsed_seconds": 3.736,
+      "run": {
+        "question": "所有已完成订单的总营收是多少元？",
+        "answer": "所有已完成订单的总营收是7955.0元",
+        "trace": [
+          {
+            "step": 1,
+            "tool": "sql_query",
+            "arguments": {
+              "sql": "SELECT SUM(total_cents)/100.0 AS revenue_yuan FROM orders WHERE status='completed' AND order_date >= '2026-07-01' AND order_date < '2026-09-28'"
+            },
+            "ok": true,
+            "columns": [
+              "revenue_yuan"
+            ],
+            "rows": [
+              {
+                "revenue_yuan": 7955.0
+              }
+            ],
+            "truncated": false,
+            "sql": "SELECT SUM(total_cents)/100.0 AS revenue_yuan FROM orders WHERE status='completed' AND order_date >= '2026-07-01' AND order_date < '2026-09-28'",
+            "cache_hit": false,
+            "latency_ms": 1.149
+          }
+        ],
+        "model_trace": [
+          {
+            "call": 1,
+            "action": {
+              "tool": "sql_query",
+              "arguments": {
+                "sql": "SELECT SUM(total_cents)/100.0 AS revenue_yuan FROM orders WHERE status='completed' AND order_date >= '2026-07-01' AND order_date < '2026-09-28'"
+              }
+            },
+            "usage": {
+              "completion_tokens": 66,
+              "prompt_tokens": 700,
+              "total_tokens": 766,
+              "prompt_tokens_details": {
+                "cached_tokens": 686
+              }
+            },
+            "latency_ms": 2095.45
+          },
+          {
+            "call": 2,
+            "action": {
+              "final": "所有已完成订单的总营收是7955.0元"
+            },
+            "usage": {
+              "completion_tokens": 20,
+              "prompt_tokens": 903,
+              "total_tokens": 923,
+              "prompt_tokens_details": {
+                "cached_tokens": 702
+              }
+            },
+            "latency_ms": 1635.37
+          }
+        ],
+        "model_calls": 2,
+        "status": "completed",
+        "thread_id": "eval-q2-0425888e-605f-4213-9cbb-0720b9d5b837",
+        "model": "qwen2.5-1.5b-instruct",
+        "db_executions": 2
+      }
+    },
+    {
+      "id": "q3",
+      "question": "分别统计每家商家的已完成订单营收，按营收从高到低排序，金额用元。",
+      "reference_sql": "SELECT shop,SUM(total_cents)/100.0 AS revenue FROM orders WHERE status='completed' GROUP BY shop ORDER BY revenue DESC",
+      "passed": true,
+      "expected_values": [
+        [
+          "二食堂",
+          2938.0
+        ],
+        [
+          "咖啡屋",
+          2634.0
+        ],
+        [
+          "一食堂",
+          2498.0
+        ]
+      ],
+      "actual_rows": [
+        {
+          "shop": "二食堂",
+          "revenue_yuan": 2938.0
+        },
+        {
+          "shop": "咖啡屋",
+          "revenue_yuan": 2634.0
+        },
+        {
+          "shop": "一食堂",
+          "revenue_yuan": 2498.0
+        }
+      ],
+      "elapsed_seconds": 4.433,
+      "run": {
+        "question": "分别统计每家商家的已完成订单营收，按营收从高到低排序，金额用元。",
+        "answer": "已完成订单营收从高到低排序如下：\n- 二食堂：2938.0元\n- 咖啡屋：2634.0元\n- 一食堂：2498.0元",
+        "trace": [
+          {
+            "step": 1,
+            "tool": "sql_query",
+            "arguments": {
+              "sql": "SELECT shop, SUM(total_cents)/100.0 AS revenue_yuan FROM orders WHERE status='completed' GROUP BY shop ORDER BY revenue_yuan DESC"
+            },
+            "ok": true,
+            "columns": [
+              "shop",
+              "revenue_yuan"
+            ],
+            "rows": [
+              {
+                "shop": "二食堂",
+                "revenue_yuan": 2938.0
+              },
+              {
+                "shop": "咖啡屋",
+                "revenue_yuan": 2634.0
+              },
+              {
+                "shop": "一食堂",
+                "revenue_yuan": 2498.0
+              }
+            ],
+            "truncated": false,
+            "sql": "SELECT shop, SUM(total_cents)/100.0 AS revenue_yuan FROM orders WHERE status='completed' GROUP BY shop ORDER BY revenue_yuan DESC",
+            "cache_hit": false,
+            "latency_ms": 0.959
+          }
+        ],
+        "model_trace": [
+          {
+            "call": 1,
+            "action": {
+              "tool": "sql_query",
+              "arguments": {
+                "sql": "SELECT shop, SUM(total_cents)/100.0 AS revenue_yuan FROM orders WHERE status='completed' GROUP BY shop ORDER BY revenue_yuan DESC"
+              }
+            },
+            "usage": {
+              "completion_tokens": 45,
+              "prompt_tokens": 713,
+              "total_tokens": 758,
+              "prompt_tokens_details": {
+                "cached_tokens": 686
+              }
+            },
+            "latency_ms": 1555.32
+          },
+          {
+            "call": 2,
+            "action": {
+              "final": "已完成订单营收从高到低排序如下：\n- 二食堂：2938.0元\n- 咖啡屋：2634.0元\n- 一食堂：2498.0元"
+            },
+            "usage": {
+              "completion_tokens": 58,
+              "prompt_tokens": 927,
+              "total_tokens": 985,
+              "prompt_tokens_details": {
+                "cached_tokens": 715
+              }
+            },
+            "latency_ms": 2871.84
+          }
+        ],
+        "model_calls": 2,
+        "status": "completed",
+        "thread_id": "eval-q3-1e353ce3-56e2-47a4-924e-12af781f9723",
+        "model": "qwen2.5-1.5b-instruct",
+        "db_executions": 3
+      }
+    },
+    {
+      "id": "q4",
+      "question": "各订单状态分别有多少笔？按状态名升序排列。",
+      "reference_sql": "SELECT status,COUNT(*) AS n FROM orders GROUP BY status ORDER BY status",
+      "passed": true,
+      "expected_values": [
+        [
+          "cancelled",
+          31
+        ],
+        [
+          "completed",
+          298
+        ],
+        [
+          "refunded",
+          31
+        ]
+      ],
+      "actual_rows": [
+        {
+          "status": "cancelled",
+          "n": 31
+        },
+        {
+          "status": "completed",
+          "n": 298
+        },
+        {
+          "status": "refunded",
+          "n": 31
+        }
+      ],
+      "elapsed_seconds": 2.975,
+      "run": {
+        "question": "各订单状态分别有多少笔？按状态名升序排列。",
+        "answer": "各订单状态数量如下：\n- 取消：31笔\n- 完成：298笔\n- 退款：31笔",
+        "trace": [
+          {
+            "step": 1,
+            "tool": "sql_query",
+            "arguments": {
+              "sql": "SELECT status, COUNT(*) AS n FROM orders GROUP BY status ORDER BY status"
+            },
+            "ok": true,
+            "columns": [
+              "status",
+              "n"
+            ],
+            "rows": [
+              {
+                "status": "cancelled",
+                "n": 31
+              },
+              {
+                "status": "completed",
+                "n": 298
+              },
+              {
+                "status": "refunded",
+                "n": 31
+              }
+            ],
+            "truncated": false,
+            "sql": "SELECT status, COUNT(*) AS n FROM orders GROUP BY status ORDER BY status",
+            "cache_hit": false,
+            "latency_ms": 1.101
+          }
+        ],
+        "model_trace": [
+          {
+            "call": 1,
+            "action": {
+              "tool": "sql_query",
+              "arguments": {
+                "sql": "SELECT status, COUNT(*) AS n FROM orders GROUP BY status ORDER BY status"
+              }
+            },
+            "usage": {
+              "completion_tokens": 27,
+              "prompt_tokens": 705,
+              "total_tokens": 732,
+              "prompt_tokens_details": {
+                "cached_tokens": 686
+              }
+            },
+            "latency_ms": 954.82
+          },
+          {
+            "call": 2,
+            "action": {
+              "final": "各订单状态数量如下：\n- 取消：31笔\n- 完成：298笔\n- 退款：31笔"
+            },
+            "usage": {
+              "completion_tokens": 40,
+              "prompt_tokens": 858,
+              "total_tokens": 898,
+              "prompt_tokens_details": {
+                "cached_tokens": 707
+              }
+            },
+            "latency_ms": 2010.09
+          }
+        ],
+        "model_calls": 2,
+        "status": "completed",
+        "thread_id": "eval-q4-d1a6be7f-b759-4226-9f81-f9c71521c4ac",
+        "model": "qwen2.5-1.5b-instruct",
+        "db_executions": 4
+      }
+    },
+    {
+      "id": "q5",
+      "question": "2026年8月已完成订单的营收是多少元？",
+      "reference_sql": "SELECT SUM(total_cents)/100.0 AS revenue FROM orders WHERE status='completed' AND order_date>='2026-08-01' AND order_date<'2026-09-01'",
+      "passed": true,
+      "expected_values": [
+        [
+          2728.0
+        ]
+      ],
+      "actual_rows": [
+        {
+          "revenue_yuan": 2728.0
+        }
+      ],
+      "elapsed_seconds": 3.935,
+      "run": {
+        "question": "2026年8月已完成订单的营收是多少元？",
+        "answer": "2026年8月已完成订单的营收是2728.0元",
+        "trace": [
+          {
+            "step": 1,
+            "tool": "sql_query",
+            "arguments": {
+              "sql": "SELECT SUM(total_cents)/100.0 AS revenue_yuan FROM orders WHERE status='completed' AND order_date >= '2026-08-01' AND order_date < '2026-09-01'"
+            },
+            "ok": true,
+            "columns": [
+              "revenue_yuan"
+            ],
+            "rows": [
+              {
+                "revenue_yuan": 2728.0
+              }
+            ],
+            "truncated": false,
+            "sql": "SELECT SUM(total_cents)/100.0 AS revenue_yuan FROM orders WHERE status='completed' AND order_date >= '2026-08-01' AND order_date < '2026-09-01'",
+            "cache_hit": false,
+            "latency_ms": 0.809
+          }
+        ],
+        "model_trace": [
+          {
+            "call": 1,
+            "action": {
+              "tool": "sql_query",
+              "arguments": {
+                "sql": "SELECT SUM(total_cents)/100.0 AS revenue_yuan FROM orders WHERE status='completed' AND order_date >= '2026-08-01' AND order_date < '2026-09-01'"
+              }
+            },
+            "usage": {
+              "completion_tokens": 66,
+              "prompt_tokens": 705,
+              "total_tokens": 771,
+              "prompt_tokens_details": {
+                "cached_tokens": 686
+              }
+            },
+            "latency_ms": 2118.33
+          },
+          {
+            "call": 2,
+            "action": {
+              "final": "2026年8月已完成订单的营收是2728.0元"
+            },
+            "usage": {
+              "completion_tokens": 25,
+              "prompt_tokens": 908,
+              "total_tokens": 933,
+              "prompt_tokens_details": {
+                "cached_tokens": 707
+              }
+            },
+            "latency_ms": 1811.83
+          }
+        ],
+        "model_calls": 2,
+        "status": "completed",
+        "thread_id": "eval-q5-f3bbe942-6c27-44f4-b00f-bb758646a7e5",
+        "model": "qwen2.5-1.5b-instruct",
+        "db_executions": 5
+      }
+    },
+    {
+      "id": "q6",
+      "question": "咖啡屋已完成订单的平均客单价是多少元？保留2位小数。",
+      "reference_sql": "SELECT ROUND(AVG(total_cents)/100.0,2) AS average FROM orders WHERE shop='咖啡屋' AND status='completed'",
+      "passed": true,
+      "expected_values": [
+        [
+          26.34
+        ]
+      ],
+      "actual_rows": [
+        {
+          "avg_price": 26.34
+        }
+      ],
+      "elapsed_seconds": 2.84,
+      "run": {
+        "question": "咖啡屋已完成订单的平均客单价是多少元？保留2位小数。",
+        "answer": "咖啡屋已完成订单的平均客单价是26.34元",
+        "trace": [
+          {
+            "step": 1,
+            "tool": "sql_query",
+            "arguments": {
+              "sql": "SELECT AVG(total_cents/100.0) AS avg_price FROM orders WHERE shop='咖啡屋' AND status='completed'"
+            },
+            "ok": true,
+            "columns": [
+              "avg_price"
+            ],
+            "rows": [
+              {
+                "avg_price": 26.34
+              }
+            ],
+            "truncated": false,
+            "sql": "SELECT AVG(total_cents/100.0) AS avg_price FROM orders WHERE shop='咖啡屋' AND status='completed'",
+            "cache_hit": false,
+            "latency_ms": 0.86
+          }
+        ],
+        "model_trace": [
+          {
+            "call": 1,
+            "action": {
+              "tool": "sql_query",
+              "arguments": {
+                "sql": "SELECT AVG(total_cents/100.0) AS avg_price FROM orders WHERE shop='咖啡屋' AND status='completed'"
+              }
+            },
+            "usage": {
+              "completion_tokens": 40,
+              "prompt_tokens": 709,
+              "total_tokens": 749,
+              "prompt_tokens_details": {
+                "cached_tokens": 686
+              }
+            },
+            "latency_ms": 1367.18
+          },
+          {
+            "call": 2,
+            "action": {
+              "final": "咖啡屋已完成订单的平均客单价是26.34元"
+            },
+            "usage": {
+              "completion_tokens": 22,
+              "prompt_tokens": 854,
+              "total_tokens": 876,
+              "prompt_tokens_details": {
+                "cached_tokens": 711
+              }
+            },
+            "latency_ms": 1468.12
+          }
+        ],
+        "model_calls": 2,
+        "status": "completed",
+        "thread_id": "eval-q6-9d674ebd-6b78-4aaa-bc1f-d473e1e32640",
+        "model": "qwen2.5-1.5b-instruct",
+        "db_executions": 6
+      }
+    },
+    {
+      "id": "q7",
+      "question": "各商品类别已完成订单的营收，金额用元，按类别名升序排列。",
+      "reference_sql": "SELECT category,SUM(total_cents)/100.0 AS revenue FROM orders WHERE status='completed' GROUP BY category ORDER BY category",
+      "passed": true,
+      "expected_values": [
+        [
+          "正餐",
+          2519.0
+        ],
+        [
+          "甜品",
+          2577.0
+        ],
+        [
+          "饮品",
+          2974.0
+        ]
+      ],
+      "actual_rows": [
+        {
+          "category": "正餐",
+          "revenue_yuan": 2519.0
+        },
+        {
+          "category": "甜品",
+          "revenue_yuan": 2577.0
+        },
+        {
+          "category": "饮品",
+          "revenue_yuan": 2974.0
+        }
+      ],
+      "elapsed_seconds": 4.207,
+      "run": {
+        "question": "各商品类别已完成订单的营收，金额用元，按类别名升序排列。",
+        "answer": "各商品类别已完成订单的营收如下：\n- 正餐：2519.0元\n- 甜品：2577.0元\n- 饮品：2974.0元",
+        "trace": [
+          {
+            "step": 1,
+            "tool": "sql_query",
+            "arguments": {
+              "sql": "SELECT category, SUM(total_cents)/100.0 AS revenue_yuan FROM orders WHERE status='completed' GROUP BY category ORDER BY category"
+            },
+            "ok": true,
+            "columns": [
+              "category",
+              "revenue_yuan"
+            ],
+            "rows": [
+              {
+                "category": "正餐",
+                "revenue_yuan": 2519.0
+              },
+              {
+                "category": "甜品",
+                "revenue_yuan": 2577.0
+              },
+              {
+                "category": "饮品",
+                "revenue_yuan": 2974.0
+              }
+            ],
+            "truncated": false,
+            "sql": "SELECT category, SUM(total_cents)/100.0 AS revenue_yuan FROM orders WHERE status='completed' GROUP BY category ORDER BY category",
+            "cache_hit": false,
+            "latency_ms": 1.052
+          }
+        ],
+        "model_trace": [
+          {
+            "call": 1,
+            "action": {
+              "tool": "sql_query",
+              "arguments": {
+                "sql": "SELECT category, SUM(total_cents)/100.0 AS revenue_yuan FROM orders WHERE status='completed' GROUP BY category ORDER BY category"
+              }
+            },
+            "usage": {
+              "completion_tokens": 42,
+              "prompt_tokens": 710,
+              "total_tokens": 752,
+              "prompt_tokens_details": {
+                "cached_tokens": 686
+              }
+            },
+            "latency_ms": 1407.21
+          },
+          {
+            "call": 2,
+            "action": {
+              "final": "各商品类别已完成订单的营收如下：\n- 正餐：2519.0元\n- 甜品：2577.0元\n- 饮品：2974.0元"
+            },
+            "usage": {
+              "completion_tokens": 56,
+              "prompt_tokens": 917,
+              "total_tokens": 973,
+              "prompt_tokens_details": {
+                "cached_tokens": 712
+              }
+            },
+            "latency_ms": 2793.89
+          }
+        ],
+        "model_calls": 2,
+        "status": "completed",
+        "thread_id": "eval-q7-19e6f1d9-f8b4-4d0e-a21c-0bfa0da0326d",
+        "model": "qwen2.5-1.5b-instruct",
+        "db_executions": 7
+      }
+    },
+    {
+      "id": "q8",
+      "question": "已取消订单占全部订单的比例是多少？返回0到1之间的小数，保留4位小数。",
+      "reference_sql": "SELECT ROUND(SUM(CASE WHEN status='cancelled' THEN 1.0 ELSE 0 END)/COUNT(*),4) AS rate FROM orders",
+      "passed": true,
+      "expected_values": [
+        [
+          0.0861
+        ]
+      ],
+      "actual_rows": [
+        {
+          "rate": 0.08611111111111111
+        }
+      ],
+      "elapsed_seconds": 3.04,
+      "run": {
+        "question": "已取消订单占全部订单的比例是多少？返回0到1之间的小数，保留4位小数。",
+        "answer": "已取消订单占全部订单的比例为 0.0861%",
+        "trace": [
+          {
+            "step": 1,
+            "tool": "sql_query",
+            "arguments": {
+              "sql": "SELECT SUM(CASE WHEN status='cancelled' THEN 1.0 ELSE 0 END)/COUNT(*) AS rate FROM orders"
+            },
+            "ok": true,
+            "columns": [
+              "rate"
+            ],
+            "rows": [
+              {
+                "rate": 0.08611111111111111
+              }
+            ],
+            "truncated": false,
+            "sql": "SELECT SUM(CASE WHEN status='cancelled' THEN 1.0 ELSE 0 END)/COUNT(*) AS rate FROM orders",
+            "cache_hit": false,
+            "latency_ms": 0.806
+          }
+        ],
+        "model_trace": [
+          {
+            "call": 1,
+            "action": {
+              "tool": "sql_query",
+              "arguments": {
+                "sql": "SELECT SUM(CASE WHEN status='cancelled' THEN 1.0 ELSE 0 END)/COUNT(*) AS rate FROM orders"
+              }
+            },
+            "usage": {
+              "completion_tokens": 37,
+              "prompt_tokens": 714,
+              "total_tokens": 751,
+              "prompt_tokens_details": {
+                "cached_tokens": 686
+              }
+            },
+            "latency_ms": 1368.88
+          },
+          {
+            "call": 2,
+            "action": {
+              "final": "已取消订单占全部订单的比例为 0.0861%"
+            },
+            "usage": {
+              "completion_tokens": 22,
+              "prompt_tokens": 867,
+              "total_tokens": 889,
+              "prompt_tokens_details": {
+                "cached_tokens": 716
+              }
+            },
+            "latency_ms": 1665.85
+          }
+        ],
+        "model_calls": 2,
+        "status": "completed",
+        "thread_id": "eval-q8-8f41cd72-7547-4704-a4be-e61ed9317b4d",
+        "model": "qwen2.5-1.5b-instruct",
+        "db_executions": 8
+      }
+    }
+  ]
+}

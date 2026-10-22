@@ -1,0 +1,6 @@
+[
+  {"id":"h1","question":"查询2026年7月已完成订单的营收，金额以元表示。","reference_sql":"SELECT SUM(total_cents)/100.0 AS revenue FROM orders WHERE status='completed' AND order_date>='2026-07-01' AND order_date<'2026-08-01'"},
+  {"id":"h2","question":"二食堂已完成订单平均客单价，单位元，保留2位小数。","reference_sql":"SELECT ROUND(AVG(total_cents)/100.0,2) AS average FROM orders WHERE shop='二食堂' AND status='completed'"},
+  {"id":"h3","question":"只统计饮品类别已完成订单的总营收，单位元。","reference_sql":"SELECT SUM(total_cents)/100.0 AS revenue FROM orders WHERE category='饮品' AND status='completed'"},
+  {"id":"h4","question":"按商家分别统计全部订单数量，按数量从多到少排序。","reference_sql":"SELECT shop,COUNT(*) AS n FROM orders GROUP BY shop ORDER BY n DESC"}
+]

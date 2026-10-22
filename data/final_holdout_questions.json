@@ -1,0 +1,6 @@
+[
+  {"id":"f1","question":"2026年9月饮品类别已完成订单营收是多少元？","reference_sql":"SELECT SUM(total_cents)/100.0 AS revenue FROM orders WHERE status='completed' AND category='饮品' AND order_date>='2026-09-01' AND order_date<'2026-10-01'"},
+  {"id":"f2","question":"一食堂已完成订单平均客单价，单位元，保留1位小数。","reference_sql":"SELECT ROUND(AVG(total_cents)/100.0,1) AS average FROM orders WHERE shop='一食堂' AND status='completed'"},
+  {"id":"f3","question":"2026年7月的已取消订单占当月全部订单的比例，保留3位小数。","reference_sql":"SELECT ROUND(SUM(CASE WHEN status='cancelled' THEN 1.0 ELSE 0 END)/COUNT(*),3) AS rate FROM orders WHERE order_date>='2026-07-01' AND order_date<'2026-08-01'"},
+  {"id":"f4","question":"按商品类别统计全部订单数量，按数量从多到少排序。","reference_sql":"SELECT category,COUNT(*) AS n FROM orders GROUP BY category ORDER BY n DESC"}
+]

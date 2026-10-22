@@ -1,0 +1,10 @@
+[
+  {"id":"q1","question":"共有多少笔订单？","reference_sql":"SELECT COUNT(*) AS n FROM orders"},
+  {"id":"q2","question":"所有已完成订单的总营收是多少元？","reference_sql":"SELECT SUM(total_cents)/100.0 AS revenue FROM orders WHERE status='completed'"},
+  {"id":"q3","question":"分别统计每家商家的已完成订单营收，按营收从高到低排序，金额用元。","reference_sql":"SELECT shop,SUM(total_cents)/100.0 AS revenue FROM orders WHERE status='completed' GROUP BY shop ORDER BY revenue DESC"},
+  {"id":"q4","question":"各订单状态分别有多少笔？按状态名升序排列。","reference_sql":"SELECT status,COUNT(*) AS n FROM orders GROUP BY status ORDER BY status"},
+  {"id":"q5","question":"2026年8月已完成订单的营收是多少元？","reference_sql":"SELECT SUM(total_cents)/100.0 AS revenue FROM orders WHERE status='completed' AND order_date>='2026-08-01' AND order_date<'2026-09-01'"},
+  {"id":"q6","question":"咖啡屋已完成订单的平均客单价是多少元？保留2位小数。","reference_sql":"SELECT ROUND(AVG(total_cents)/100.0,2) AS average FROM orders WHERE shop='咖啡屋' AND status='completed'"},
+  {"id":"q7","question":"各商品类别已完成订单的营收，金额用元，按类别名升序排列。","reference_sql":"SELECT category,SUM(total_cents)/100.0 AS revenue FROM orders WHERE status='completed' GROUP BY category ORDER BY category"},
+  {"id":"q8","question":"已取消订单占全部订单的比例是多少？返回0到1之间的小数，保留4位小数。","reference_sql":"SELECT ROUND(SUM(CASE WHEN status='cancelled' THEN 1.0 ELSE 0 END)/COUNT(*),4) AS rate FROM orders"}
+]

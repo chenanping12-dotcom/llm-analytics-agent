@@ -1,0 +1,16 @@
+{
+  "baseline": {
+    "requests": 100,
+    "db_executions": 100,
+    "elapsed_ms": 68.263,
+    "result_identical": true
+  },
+  "cached": {
+    "requests": 100,
+    "db_executions": 1,
+    "elapsed_ms": 8.138,
+    "result_identical": true
+  },
+  "db_execution_reduction": 0.99,
+  "scope": "Same SQL repeated on unchanged synthetic database. Tool-only benchmark; no LLM token savings claim."
+}
