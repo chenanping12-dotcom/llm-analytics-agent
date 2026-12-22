@@ -63,9 +63,3 @@ cd 'E:\桌面\我的简历\llm-analytics-agent'
 暂停/恢复示例：`python -m agent_app ask '共有多少笔订单？' --pause`，记下 thread_id，再执行 `python -m agent_app resume <thread_id>`。`storage/checkpoints.db` 保留过程；同一 thread 不重复发起新任务。
 
 接口：`GET /health`；`POST /api/ask`，body 为 `{"question":"所有已完成订单营收是多少元？"}`；`POST /api/resume`，body 为 `{"thread_id":"已有线程ID"}`。响应包含 answer、trace、model_trace、model_calls、db_executions、status 和 thread_id。
-
-## 简历与面试
-
-推荐定位“订单数据分析 Agent 与工作流评测”，展示模型接口、结构化工具调用、业务语义层、失败处理、持久化和评测，与 RAG 知识检索、Bifrost 网关形成互补。植物病害项目在视觉算法和端侧 AI 方向仍有价值，原简历和工程文件保留。
-
-写进简历前应能解释：为什么自由 SQL 会错；JSON Schema 与 Pydantic 的职责；金额/状态/日期口径；哪些规范化是规则完成的；SQLite authorizer 的作用；checkpoint 恢复的边界；缓存键与失效；基线对比的控制条件；为什么不能用小样本数据声称生产准确率。代码和数据由本次 AI 辅助实现，项目说明不应代替自己的理解和复现。
